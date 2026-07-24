@@ -1,0 +1,112 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-serif: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-cacao: var(--cacao);
+  --color-cacao-deep: var(--cacao-deep);
+  --color-terracotta: var(--terracotta);
+  --color-bone: var(--bone);
+  --color-jet-yellow: var(--jet-yellow);
+  --color-jet-red: var(--jet-red);
+  --color-forest: var(--forest);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Earth palette */
+  --bone: oklch(0.96 0.012 80);
+  --cacao: oklch(0.22 0.028 45);         /* deep chocolate brown */
+  --cacao-deep: oklch(0.14 0.022 45);    /* near black brown */
+  --terracotta: oklch(0.55 0.13 40);
+  --forest: oklch(0.32 0.055 145);
+  --jet-yellow: oklch(0.88 0.18 95);
+  --jet-red: oklch(0.55 0.20 27);
+
+  --background: var(--bone);
+  --foreground: var(--cacao-deep);
+  --card: var(--bone);
+  --card-foreground: var(--cacao-deep);
+  --primary: var(--cacao-deep);
+  --primary-foreground: var(--bone);
+  --secondary: oklch(0.92 0.012 70);
+  --secondary-foreground: var(--cacao-deep);
+  --muted: oklch(0.92 0.012 70);
+  --muted-foreground: oklch(0.45 0.03 50);
+  --accent: var(--jet-yellow);
+  --accent-foreground: var(--cacao-deep);
+  --border: oklch(0.86 0.015 70);
+  --ring: var(--terracotta);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+}
+
+@utility font-serif {
+  font-family: var(--font-serif);
+}
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@utility animate-fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
